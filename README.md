@@ -8,22 +8,53 @@ To write a program to implement the Decision Tree Regressor Model for Predicting
 2. Anaconda – Python 3.7 Installation / Jupyter notebook
 
 ## Algorithm
-1. 
-2. 
-3. 
-4. 
+1. Import the required libraries such as Pandas and DecisionTreeRegressor.
+2. Create a dataset containing employee experience and salary.
+3. Separate the input (Experience) and output (Salary) variables.
+4. Train the Decision Tree Regressor model using the dataset.
+5. Predict the employee's salary based on experience and display the output.
 
 ## Program:
 ```
-/*
 Program to implement the Decision Tree Regressor Model for Predicting the Salary of the Employee.
-Developed by: 
-RegisterNumber:  
-*/
+Developed by: Suraj R
+RegisterNumber: 212225220112
+import pandas as pd
+from sklearn.tree import DecisionTreeRegressor
+
+# Create dataset
+data = {
+    'Experience': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Salary': [20000, 25000, 30000, 35000, 40000,
+               45000, 50000, 55000, 60000, 65000]
+}
+
+df = pd.DataFrame(data)
+
+print("Employee Salary Dataset:")
+print(df)
+
+# Input and output
+X = df[['Experience']]
+y = df['Salary']
+
+# Create and train model
+model = DecisionTreeRegressor(random_state=0)
+model.fit(X, y)
+
+print("\nModel Training Completed Successfully")
+
+# Predict salary
+experience = pd.DataFrame({'Experience': [6]})
+prediction = model.predict(experience)
+
+print("\nEmployee Experience:", 6, "Years")
+print("Predicted Salary:", prediction[0])
+
 ```
 
 ## Output:
-![Decision Tree Regressor Model for Predicting the Salary of the Employee](sam.png)
+<img width="732" height="617" alt="image" src="https://github.com/user-attachments/assets/d890eacc-4d79-4fa8-931c-00ae275a04bc" />
 
 
 ## Result:
